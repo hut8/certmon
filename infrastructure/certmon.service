@@ -1,0 +1,26 @@
+[Unit]
+Description=TLS/SSL Certificate Monitor
+Documentation=https://github.com/hut8/certmon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/certmon --config /etc/certmon.toml daemon
+Restart=on-failure
+RestartSec=30
+
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=multi-user.target
